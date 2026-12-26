@@ -1,0 +1,441 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; img-src 'self' data: file:; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'"
+    />
+    <title>安装声页 · TabLilt</title>
+    <link rel="icon" href="TabLilt/mark.svg" />
+    <style>
+      :root {
+        font:
+          15px/1.7 'Segoe UI',
+          'Microsoft YaHei',
+          'PingFang SC',
+          system-ui,
+          sans-serif;
+        color: #122b24;
+        background: #f5f8f4;
+        --green: #08654f;
+        --ink: #102d25;
+        --light: #e6f6ec;
+        --box: #fff;
+        --border: #e2e9e3;
+        --dim: #576b61;
+        --paper: #f5f8f4;
+        --on: #fff;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        padding: clamp(17px, 4.3vw, 58px) 18px;
+      }
+      main {
+        max-width: 880px;
+        margin: auto;
+      }
+      header,
+      .row,
+      .brand,
+      .seg {
+        display: flex;
+        align-items: center;
+      }
+      header {
+        justify-content: space-between;
+        gap: 12px;
+        margin-bottom: 32px;
+      }
+      .brand {
+        gap: 11px;
+        font-size: 20px;
+        font-weight: 700;
+      }
+      .brand img {
+        width: 39px;
+        height: 39px;
+      }
+      .brand small {
+        font-size: 15px;
+        color: var(--dim);
+        font-weight: 550;
+      }
+      .tag {
+        color: var(--green);
+        border-radius: 10px;
+        font-size: 12px;
+        background: var(--light);
+        padding: 6px 12px;
+      }
+      h1,
+      h2,
+      h3,
+      p {
+        margin: 0;
+      }
+      h1 {
+        font-size: clamp(30px, 4vw, 40px);
+        line-height: 1.35;
+        letter-spacing: -1px;
+        margin-bottom: 8px;
+      }
+      p {
+        color: var(--dim);
+        font-size: 14px;
+      }
+      .head {
+        margin-bottom: 26px;
+      }
+      .seg {
+        margin-left: auto;
+        background: var(--paper);
+        gap: 4px;
+        padding: 4px;
+        border: 1px solid var(--border);
+        border-radius: 13px;
+      }
+      button {
+        border: none;
+        background: none;
+        color: var(--dim);
+        font: inherit;
+        cursor: pointer;
+        border-radius: 9px;
+        font-size: 13px;
+        font-weight: 570;
+        padding: 9px 15px;
+      }
+      button:focus-visible {
+        outline: 2px solid var(--green);
+        outline-offset: 2px;
+      }
+      .seg button {
+        padding: 6px 14px;
+      }
+      .seg button[aria-pressed='true'] {
+        color: var(--green);
+        background: var(--box);
+        box-shadow: 0 2px 6px #002b1012;
+      }
+      .box {
+        padding: clamp(17px, 3vw, 33px);
+        background: var(--box);
+        border: 1px solid var(--border);
+        border-radius: 25px;
+        box-shadow: 0 12px 40px rgba(0, 60, 32, 0.04);
+      }
+      .step {
+        display: grid;
+        gap: 17px;
+        grid-template-columns: 32px minmax(0, 1fr);
+        padding: 23px 0;
+        border-bottom: 1px solid var(--border);
+      }
+      .step:first-child {
+        padding-top: 0;
+      }
+      .step:last-child {
+        border: 0;
+        padding-bottom: 0;
+      }
+      .index {
+        width: 32px;
+        height: 32px;
+        border-radius: 12px;
+        display: grid;
+        place-items: center;
+        background: var(--light);
+        color: var(--green);
+        font-size: 15px;
+        font-weight: 650;
+      }
+      h2 {
+        font-size: 17px;
+        font-weight: 640;
+        line-height: 1.6;
+      }
+      .row {
+        gap: 10px;
+      }
+      .step p {
+        margin-top: 5px;
+      }
+      .copy {
+        border-radius: 14px;
+        border: 1px solid var(--border);
+        padding: 7px 8px 7px 15px;
+        background: var(--paper);
+        margin-top: 14px;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+      .copy button {
+        color: var(--on);
+        background: var(--green);
+        flex: none;
+      }
+      .copy button:hover {
+        filter: brightness(1.15);
+      }
+      .copy input {
+        width: 100%;
+        min-width: 0;
+        flex: 1;
+        padding: 0;
+        border: 0;
+        background: none;
+        font:
+          14px/1.6 Consolas,
+          monospace;
+        letter-spacing: -0.2px;
+        color: var(--ink);
+        text-overflow: ellipsis;
+      }
+      #location {
+        font:
+          13px 'Segoe UI',
+          'Microsoft YaHei',
+          system-ui,
+          sans-serif;
+      }
+      kbd {
+        font:
+          600 12px 'Segoe UI',
+          system-ui,
+          sans-serif;
+        border-radius: 6px;
+        padding: 3px 7px;
+        background: var(--paper);
+        border: 1px solid var(--border);
+        border-bottom-width: 2px;
+      }
+      .notes {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 25px;
+        margin: 23px 12px 0;
+      }
+      h3 {
+        font-size: 15px;
+        margin-bottom: 6px;
+      }
+      .notes p {
+        font-size: 13.5px;
+      }
+      #message {
+        position: fixed;
+        bottom: 24px;
+        left: 50%;
+        transform: translateX(-50%);
+        max-width: min(90%, 460px);
+        background: var(--ink);
+        color: var(--box);
+        border-radius: 13px;
+        padding: 10px 18px;
+        font-size: 13px;
+        box-shadow: 0 6px 20px #0925191a;
+      }
+      #warning {
+        background: #fff1d9;
+        color: #8b450b;
+        border-radius: 12px;
+        padding: 11px 14px;
+        font-size: 13px;
+        margin-top: 10px;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          background: #141b1a;
+          color: #edf6f0;
+          --ink: #edf6f0;
+          --light: #23473a;
+          --box: #1c2523;
+          --border: #384841;
+          --dim: #a6bbb0;
+          --green: #97edc7;
+          --on: #12372b;
+          --paper: #141b1a;
+        }
+      }
+      @media (max-width: 600px) {
+        .notes {
+          grid-template-columns: auto;
+        }
+        .step {
+          gap: 10px;
+        }
+        .tag {
+          display: none;
+        }
+        .step .row {
+          flex-wrap: wrap;
+        }
+        .seg {
+          margin: 0;
+        }
+        .seg button {
+          padding: 5px 10px;
+        }
+        .copy {
+          flex-wrap: wrap;
+        }
+        .copy input {
+          flex: 1 1 130px;
+        }
+        .copy button {
+          padding: 7px 10px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <header>
+        <div class="brand"><img alt="" src="TabLilt/mark.svg" />声页 <small>TabLilt</small></div>
+        <span class="tag">浏览器扩展 · 无需额外程序</span>
+      </header>
+      <div class="head">
+        <h1>把声页放进浏览器</h1>
+        <p>先把整个压缩包解压到想长期保留的位置。安装后请不要移动或删除 <b>TabLilt</b> 文件夹。</p>
+        <p id="warning" hidden>
+          当前文件看起来位于临时目录。请先完整解压，再从解压后的文件夹打开这份说明。
+        </p>
+      </div>
+      <div class="box">
+        <div class="step">
+          <div class="index">1</div>
+          <div>
+            <div class="row">
+              <h2>打开扩展管理页</h2>
+              <div class="seg" role="group" aria-label="选择浏览器">
+                <button data-browser="edge" aria-pressed="true">Edge</button
+                ><button data-browser="chrome" aria-pressed="false">Chrome</button>
+              </div>
+            </div>
+            <p>复制下面的地址，粘贴到 <b id="browser">Edge</b> 地址栏，按回车。</p>
+            <div class="copy">
+              <input
+                id="address"
+                aria-label="扩展管理地址"
+                value="edge://extensions/"
+                readonly
+              /><button data-copy="address">复制地址</button>
+            </div>
+          </div>
+        </div>
+        <div class="step">
+          <div class="index">2</div>
+          <div>
+            <h2>打开“开发人员模式”</h2>
+            <p>
+              点击“<strong id="load">加载解压缩的扩展</strong>”，选中下面这个
+              <b>TabLilt</b> 文件夹。看到里面有 manifest.json 就选对了。
+            </p>
+            <div class="copy">
+              <input
+                id="location"
+                aria-label="扩展文件夹"
+                value="当前目录下的 TabLilt 文件夹"
+                readonly
+              /><button data-copy="location" hidden>复制文件夹路径</button>
+            </div>
+            <p>在 Windows 的文件夹选择窗口中，可以直接粘贴路径，按回车进入，再点“选择文件夹”。</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="index">3</div>
+          <div>
+            <h2>在声页里启用麦克风</h2>
+            <p>
+              按需授权书签、历史和网页。点“Continue with
+              ChatGPT”选择账号并允许使用订阅。想在重启浏览器后继续用，可选择记住登录，把加密文件保存在私密位置。
+            </p>
+            <p>
+              把声页固定到工具栏。打开普通网页，点声页图标或按 <kbd>Alt</kbd> + <kbd>Shift</kbd> +
+              <kbd>V</kbd>，说“在 B 站搜星空摄影”。
+            </p>
+          </div>
+        </div>
+      </div>
+      <div class="notes">
+        <div>
+          <h3>也可以先不登录</h3>
+          <p>
+            打开网站、站内搜、翻页和播放控制都能直接用。理解页面和对话需要连接符合条件的 ChatGPT
+            订阅。说“等一下”可以打断，按 Alt + Shift + X 可停止操作。
+          </p>
+        </div>
+        <div>
+          <h3>更新时保留设置</h3>
+          <p>
+            先关掉通话，把新版解压到新的位置。用新版的 TabLilt
+            内容替换原扩展文件夹里的旧版内容，路径保持不变，在扩展管理页点“重新加载”。请勿把登录文件放入扩展文件夹。
+          </p>
+        </div>
+      </div>
+      <div id="message" role="status" hidden></div>
+    </main>
+    <script>
+      (function () {
+        'use strict';
+        const byId = (id) => document.getElementById(id);
+        function browser(name) {
+          const edge = name === 'edge';
+          byId('address').value = edge ? 'edge://extensions/' : 'chrome://extensions/';
+          byId('browser').textContent = edge ? 'Edge' : 'Chrome';
+          byId('load').textContent = edge ? '加载解压缩的扩展' : '加载已解压的扩展程序';
+          document
+            .querySelectorAll('[data-browser]')
+            .forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.browser === name)));
+        }
+        browser(/Edg\//.test(navigator.userAgent) ? 'edge' : 'chrome');
+        document
+          .querySelectorAll('[data-browser]')
+          .forEach((b) => (b.onclick = () => browser(b.dataset.browser)));
+        if (location.protocol === 'file:') {
+          const url = new URL('./TabLilt/', location.href);
+          let path = decodeURIComponent(url.pathname).replace(/\/$/, '');
+          if (/^\/[A-Za-z]:\//.test(path)) path = path.slice(1).replaceAll('/', '\\');
+          if (url.hostname) path = '\\\\' + url.hostname + path.replaceAll('/', '\\');
+          byId('location').value = path;
+          byId('location').title = path;
+          byId('warning').hidden =
+            !/(?:^|[\\/])(?:Temp|Temporary Internet Files|tmp)(?:[\\/]|$)/i.test(path);
+          document.querySelector('[data-copy="location"]').hidden = false;
+        }
+        let timer;
+        function notify(text) {
+          const m = byId('message');
+          m.textContent = text;
+          m.hidden = false;
+          clearTimeout(timer);
+          timer = setTimeout(() => (m.hidden = true), 3400);
+        }
+        document.querySelectorAll('[data-copy]').forEach(
+          (b) =>
+            (b.onclick = async () => {
+              const el = byId(b.dataset.copy);
+              try {
+                await navigator.clipboard.writeText(el.value);
+                notify(
+                  el.id === 'address'
+                    ? '已复制。粘贴到浏览器地址栏，按回车。'
+                    : '路径已复制，可粘贴到文件夹选择窗口。',
+                );
+              } catch {
+                el.focus();
+                el.select();
+                notify('已选中文字。按 Ctrl + C 复制。');
+              }
+            }),
+        );
+      })();
+    </script>
+  </body>
+</html>

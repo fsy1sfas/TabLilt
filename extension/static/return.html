@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="referrer" content="no-referrer" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>声页 · 连接 ChatGPT</title>
+    <link rel="stylesheet" href="connect.css" />
+    <script type="module" src="flow.js"></script>
+  </head>
+  <body>
+    <main>
+      <div class="brand">
+        <img src="mark.svg" width="36" height="36" alt="" /> 声页 <small>TabLilt</small>
+      </div>
+      <div class="loader" role="progressbar" aria-label="正在连接"></div>
+      <h1>正在连接…</h1>
+      <p id="caption" role="status">仅在本次授权窗口里处理登录。</p>
+      <a
+        id="usage"
+        href="https://chatgpt.com/settings/usage"
+        target="_blank"
+        rel="noopener noreferrer"
+        hidden
+        >管理 ChatGPT 用量 ↗</a
+      >
+      <p id="remember-note" hidden>
+        想在重启浏览器后继续用？选择一个私密位置保存加密登录文件。文件仅能在这个浏览器配置里使用，请勿分享。
+      </p>
+      <div class="actions">
+        <button id="primary" hidden>记住登录</button><button id="done" hidden>返回浏览器</button>
+      </div>
+    </main>
+  </body>
+</html>

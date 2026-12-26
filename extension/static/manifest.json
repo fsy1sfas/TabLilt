@@ -1,0 +1,71 @@
+{
+  "manifest_version": 3,
+  "message_serialization": "structured_clone",
+  "name": "声页 · TabLilt",
+  "short_name": "声页",
+  "version": "1.0.0",
+  "description": "开口控制浏览器。连续语音、单条语音和文字都能用。离线识别，按需使用你的 ChatGPT 订阅理解网页。",
+  "minimum_chrome_version": "122",
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAvTjFAb7Yf8YUBjbsk06HtCzAPRKm77QS1I1/rMH2xNFv/Dbb+YjbpiivSMD2fFKpabh8Q6XdBtXX7f46DdvFXz9aLH2posYnqVkBKuk15z22hpIFNHltrfMtx6ouUxwyKmQvEC1ANKA4PcxIVbvjiSyrrrfkBj2J6c/ybZaPv7wyDEBogTsaxWpA+8RFUy9iLM68oP01VuCGCGpAYOqPoTlJYT2nOrswgJL5eeh4jDj2CYreIX8UeIxEIXZV+0rxbLadRPoiLflfJOaoOyUFWwX5MT3s3LwG8S4DsESU5R7tfhnFL7FUd/EYgZmTTSjHLXEKYGeWRelLyZWPmx6OkwIDAQAB",
+  "incognito": "not_allowed",
+  "cross_origin_embedder_policy": { "value": "require-corp" },
+  "cross_origin_opener_policy": { "value": "same-origin" },
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "side_panel": {
+    "default_path": "panel.html"
+  },
+  "action": {
+    "default_title": "声页 · 打开通话面板"
+  },
+  "options_ui": {
+    "page": "welcome.html",
+    "open_in_tab": true
+  },
+  "permissions": [
+    "activeTab",
+    "storage",
+    "scripting",
+    "sidePanel",
+    "offscreen",
+    "declarativeNetRequestWithHostAccess",
+    "contextMenus"
+  ],
+  "optional_permissions": ["bookmarks", "history", "tabs", "sessions", "tabGroups"],
+  "host_permissions": [
+    "https://auth.openai.com/*",
+    "https://api.openai.com/*",
+    "http://127.0.0.1/*"
+  ],
+  "optional_host_permissions": ["<all_urls>"],
+  "web_accessible_resources": [
+    {
+      "resources": ["return.html"],
+      "matches": ["https://auth.openai.com/*", "http://127.0.0.1/*"]
+    }
+  ],
+  "content_security_policy": {
+    "extension_pages": "script-src 'self' 'wasm-unsafe-eval'; object-src 'none'; base-uri 'none'; frame-src 'none'; worker-src 'self'; connect-src 'self' https://auth.openai.com https://api.openai.com; img-src 'self' data: blob:; media-src 'self' blob:; form-action 'none'"
+  },
+  "commands": {
+    "_execute_action": {
+      "suggested_key": {
+        "default": "Alt+Shift+V"
+      }
+    },
+    "single-voice": {
+      "suggested_key": {
+        "default": "Alt+Shift+M"
+      },
+      "description": "录制或发送一条语音"
+    },
+    "stop": {
+      "suggested_key": {
+        "default": "Alt+Shift+X"
+      },
+      "description": "停止当前操作与播报"
+    }
+  }
+}

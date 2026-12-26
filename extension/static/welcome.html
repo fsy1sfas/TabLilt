@@ -1,0 +1,578 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="referrer" content="no-referrer" />
+    <title>声页 · TabLilt</title>
+    <link rel="icon" href="mark.svg" />
+    <link rel="stylesheet" href="base.css" />
+    <link rel="stylesheet" href="welcome.css" />
+    <script type="module" src="welcome.js"></script>
+  </head>
+  <body>
+    <div id="shell">
+      <aside>
+        <a class="brand" href="#start"><img src="mark.svg" alt="" />声页 <span>TabLilt</span></a>
+        <nav aria-label="设置分类">
+          <a href="#start"><span data-icon="Compass"></span>开始使用</a>
+          <a href="#voice"><span data-icon="AudioLines"></span>语音与通话</a>
+          <a href="#account"><span data-icon="Sparkles"></span>订阅与模型</a>
+          <a href="#access"><span data-icon="ShieldCheck"></span>网页与隐私</a>
+          <a href="#shortcuts"><span data-icon="Zap"></span>常用口令</a>
+          <a href="#usage"><span data-icon="ChartNoAxesColumn"></span>用量与限额</a>
+          <a href="#guide"><span data-icon="BookOpen"></span>使用指南</a>
+        </nav>
+        <div class="asideFoot">
+          <div class="row">
+            <span data-icon="SunMoon" data-size="16"></span>
+            <select id="theme" aria-label="外观">
+              <option value="system">跟随系统</option>
+              <option value="light">浅色</option>
+              <option value="dark">深色</option>
+            </select>
+          </div>
+          <div id="version"></div>
+        </div>
+      </aside>
+      <main>
+        <section id="start" hidden>
+          <div class="hero">
+            <div class="heroText">
+              <div class="eyebrow"><span class="dot"></span> 浏览器语音助手</div>
+              <h1>开口，让网页动起来</h1>
+              <p>说“去 B 站搜星空摄影”，再说“打开第二个”。<br />你可以随时打断，接着说下一件事。</p>
+            </div>
+            <canvas class="orb" id="orbit" width="176" height="176" aria-hidden="true"></canvas>
+          </div>
+          <div class="row sectionLabel">
+            <h2>第一次使用</h2>
+            <small class="grow" id="setupStatus"></small>
+          </div>
+          <div class="card checklist">
+            <div class="setup">
+              <div class="symbol" data-icon="Mic" data-size="21"></div>
+              <div class="grow">
+                <h3>在浏览器里听写</h3>
+                <p id="micStatus">允许麦克风，通话和单条语音都能用。音频不上传。</p>
+              </div>
+              <button class="primary" id="allowMic">允许麦克风</button>
+            </div>
+            <div class="setup">
+              <div class="symbol" data-icon="PanelsTopLeft" data-size="21"></div>
+              <div class="grow">
+                <h3>打开、搜索和操作网页</h3>
+                <p id="accessStatus">
+                  允许读取书签、历史、标签页和网站。也可以<a href="#access">逐项选择</a>。
+                </p>
+              </div>
+              <button class="secondary" id="allowCommon">授权常用功能</button>
+            </div>
+            <div class="setup">
+              <div class="symbol" data-icon="Sparkles" data-size="21"></div>
+              <div class="grow">
+                <h3>用 ChatGPT 订阅讨论页面</h3>
+                <p id="accountStatus">选择模型和思考等级。打开网站等常用口令无需登录。</p>
+              </div>
+              <button class="auth" id="connect">Continue with ChatGPT</button>
+            </div>
+            <div class="setupFoot">
+              <label class="tick"
+                ><input type="checkbox" id="setupText" /><span
+                  >允许我提问时，将相关网页文字发给所选模型。<a href="#access">了解范围</a></span
+                ></label
+              >
+            </div>
+          </div>
+          <div class="finish">
+            <div class="grow">
+              <b>下次点工具栏的声页图标</b>
+              <p>
+                也可用 <kbd>Alt</kbd> + <kbd>Shift</kbd> + <kbd>V</kbd>。<a href="#guide"
+                  >查看操作示例</a
+                >
+              </p>
+            </div>
+            <button id="finish" class="primary">
+              打开声页<span data-icon="ArrowRight" data-size="17"></span>
+            </button>
+          </div>
+          <div id="inlineIssue" class="notice warn" role="status" hidden></div>
+        </section>
+        <section id="voice" hidden>
+          <h1>语音与通话</h1>
+          <p class="lead">连续对话、单条语音和键盘输入随时切换。</p>
+          <h2>听你说话</h2>
+          <div class="card">
+            <div class="setting">
+              <div class="grow">
+                <h3>麦克风</h3>
+                <p id="micHint">只在主动通话或录制语音时使用。</p>
+              </div>
+              <button id="grantDevice" class="secondary">允许麦克风</button>
+              <select id="micId" aria-label="输入设备" hidden></select>
+              <button id="micTrial" class="secondary" hidden>
+                <span data-icon="AudioLines" data-size="16"></span>试说一句
+              </button>
+            </div>
+            <label class="setting"
+              ><div class="grow">
+                <h3>点击扩展图标即通话</h3>
+                <p>再次点击可挂断。关闭后只展开面板。</p>
+              </div>
+              <input id="autoCall" class="switch" type="checkbox"
+            /></label>
+            <label class="setting"
+              ><div class="grow">
+                <h3>启动浏览器时预热语音</h3>
+                <p>提前把听写组件载入内存。不会开启麦克风或请求 GPT。空闲约三分钟后释放。</p>
+              </div>
+              <input id="warmOnStartup" class="switch" type="checkbox"
+            /></label>
+            <label class="setting"
+              ><div class="grow">
+                <h3>侧栏打开时保持听写就绪</h3>
+                <p>
+                  有麦克风权限时提前准备听写。测试设备约多用 400 MB 内存。待命时不开麦，不请求 GPT。
+                </p>
+              </div>
+              <input id="holdReady" class="switch" type="checkbox"
+            /></label>
+            <label class="setting"
+              ><div class="grow">
+                <h3>播放时减少误触发</h3>
+                <p>当前标签页正在出声时，忽略不明显的交谈和旁白。仍可发指令或提问。</p>
+              </div>
+              <input id="mediaGuard" class="switch" type="checkbox"
+            /></label>
+            <label class="setting"
+              ><div class="grow">
+                <h3>单条语音</h3>
+                <p>轻点说一句，也可以按住话筒，松手发送。</p>
+              </div>
+              <select id="oneShot">
+                <option value="send">说完即发送</option>
+                <option value="review">先看转写</option>
+              </select>
+            </label>
+            <label class="setting"
+              ><div class="grow">
+                <h3>等待停顿</h3>
+                <p>自动模式下，短口令快速执行，话说到一半会多等一会儿。</p>
+              </div>
+              <select id="pace">
+                <option value="smart">自动判断</option>
+                <option value="quick">快速响应</option>
+                <option value="balanced">自然停顿</option>
+                <option value="relaxed">长停顿</option>
+              </select>
+            </label>
+            <label class="setting"
+              ><div class="grow">
+                <h3>嘈杂环境</h3>
+                <p>提高说话判断门槛，降低远处声音误触发的机会。</p>
+              </div>
+              <input id="strict" class="switch" type="checkbox"
+            /></label>
+            <label class="setting"
+              ><div class="grow">
+                <h3>通话唤醒词</h3>
+                <p>可留空。设置后每句话先说唤醒词，适合开着视频时用。</p>
+              </div>
+              <input class="field short" id="wake" maxlength="12" placeholder="例如 小页"
+            /></label>
+          </div>
+          <h2>听声页说话</h2>
+          <div class="card">
+            <label class="setting"
+              ><div class="grow">
+                <h3>语音回答</h3>
+                <p>使用设备已有的离线声音朗读模型回复。</p>
+              </div>
+              <input id="speak" class="switch" type="checkbox"
+            /></label>
+            <label class="setting"
+              ><div class="grow">
+                <h3>播报操作结果</h3>
+                <p>打开网页、滚动等操作完成后也用声音提示。</p>
+              </div>
+              <input id="announce" class="switch" type="checkbox"
+            /></label>
+            <div class="setting">
+              <div class="grow">
+                <h3>声音</h3>
+                <p id="voiceHint"></p>
+              </div>
+              <select id="voiceId" aria-label="选择朗读声音"></select
+              ><button class="secondary" id="testVoice">
+                <span data-icon="Play" data-size="14"></span>试听
+              </button>
+            </div>
+            <label class="setting"
+              ><h3 class="grow">语速</h3>
+              <input type="range" id="rate" min="0.65" max="1.8" step="0.05" /><output
+                for="rate"
+                id="rateOut"
+              ></output
+            ></label>
+            <label class="setting"
+              ><h3 class="grow">音量</h3>
+              <input type="range" id="volume" min="0" max="1" step=".05" /><output
+                for="volume"
+                id="volumeOut"
+              ></output
+            ></label>
+          </div>
+          <p class="below">
+            耳机能减轻回声。若被旁边的对话打断，建议开启唤醒词或使用单条语音。声页不会识别说话人的身份。
+          </p>
+        </section>
+        <section id="account" hidden>
+          <h1>订阅与模型</h1>
+          <p class="lead">符合条件的账号可直接使用 ChatGPT 套餐或可用点数。无需 API 密钥。</p>
+          <h2>ChatGPT 账号</h2>
+          <div class="card">
+            <div id="accounts" aria-live="polite"></div>
+            <div class="setting">
+              <div class="grow">
+                <h3 id="authLabel">连接 ChatGPT</h3>
+                <p id="authHelp">在 OpenAI 官方页面确认账号和订阅权限。</p>
+              </div>
+              <button class="auth" id="addAccount">Continue with ChatGPT</button>
+            </div>
+          </div>
+          <p class="below">
+            选择“记住登录”后，扩展会把登录信息加密写入你指定的本机文件。仅这个浏览器配置能解开。请勿共享文件。撤销权限或长时间未使用后可能需要重新连接。
+          </p>
+          <h2>回答方式</h2>
+          <div class="card">
+            <label class="setting"
+              ><div class="grow">
+                <h3>处理指令</h3>
+                <p id="modeHint"></p>
+              </div>
+              <select id="mode">
+                <option value="smart">常用口令直达</option>
+                <option value="chat">优先交给 GPT</option>
+                <option value="offline">仅本地口令</option>
+              </select></label
+            >
+            <div class="setting">
+              <div class="grow">
+                <h3>订阅模型</h3>
+                <p id="modelHint">登录后按账号可用范围选择。</p>
+              </div>
+              <select id="model" aria-label="订阅模型"></select
+              ><button class="iconBtn" id="reloadModels" title="刷新模型" aria-label="刷新模型">
+                <span data-icon="RotateCcw"></span>
+              </button>
+            </div>
+            <label class="setting"
+              ><div class="grow">
+                <h3>思考等级</h3>
+                <p>等级越高通常需要更多时间和额度。</p>
+              </div>
+              <select id="effort"></select
+            ></label>
+            <label class="stack"
+              ><h3>表达偏好</h3>
+              <p>例如，先给一句结论，遇到商品对比时重点说差价。</p>
+              <textarea
+                class="field"
+                id="style"
+                maxlength="600"
+                placeholder="留空使用简短自然的回答"
+              ></textarea>
+            </label>
+          </div>
+          <p class="below">
+            <a href="#usage">设置请求上限</a> ·
+            <a href="https://chatgpt.com/settings/usage" target="_blank" rel="noreferrer"
+              >管理 ChatGPT 用量 ↗</a
+            >
+          </p>
+        </section>
+        <section id="access" hidden>
+          <h1>网页与隐私</h1>
+          <p class="lead">按需要授予权限。浏览器会记住你的选择，随时可以在这里关闭。</p>
+          <h2>浏览器权限</h2>
+          <div class="card" id="accessList"></div>
+          <h2>交给 GPT 的内容</h2>
+          <div class="card">
+            <label class="setting"
+              ><div class="grow">
+                <h3>相关网页文字</h3>
+                <p>
+                  当你提问涉及网页时，发送选中文字、可见内容或正文片段。需要操作时可附上控件名称和编号。
+                </p>
+              </div>
+              <input id="shareText" class="switch" type="checkbox"
+            /></label>
+            <label class="setting"
+              ><div class="grow">
+                <h3>当前标签页画面</h3>
+                <p>
+                  只在你要求看图、画面或布局时发送单张缩略图。不会录屏。其他标签页和桌面不在截图内。
+                </p>
+              </div>
+              <input id="sharePicture" class="switch" type="checkbox"
+            /></label>
+            <label class="setting"
+              ><div class="grow">
+                <h3>发送前预览</h3>
+                <p>每次附上网页片段或截图时，先在侧栏查看。取消后不会发起这次请求。</p>
+              </div>
+              <input id="preview" class="switch" type="checkbox"
+            /></label>
+            <label class="setting"
+              ><div class="grow">
+                <h3>本机和内网页面</h3>
+                <p>允许向所选模型分享内网网页。仅在你有权分享内容时开启。</p>
+              </div>
+              <input id="sharePrivate" class="switch" type="checkbox"
+            /></label>
+          </div>
+          <div class="notice warn">
+            不要在涉及隐私的页面使用看图。扩展会遮挡常见输入框并跳过一些受保护页面，但无法识别所有敏感信息。
+          </div>
+          <h2>本机保留的内容</h2>
+          <div class="card">
+            <div class="setting">
+              <div class="grow">
+                <h3>手动保存的摘记</h3>
+                <p>只保留你指定的内容，不会自动上传。可从侧栏逐条删除或导出。</p>
+              </div>
+              <button class="secondary" id="showNotes">查看摘记</button>
+            </div>
+            <div class="setting">
+              <div class="grow">
+                <h3>通话与访问记录</h3>
+                <p>
+                  不保存录音。对话留在面板内存中，关闭面板即清除。书签和历史只在本机检索。统计只记录日期、次数和用量数字。
+                </p>
+              </div>
+            </div>
+          </div>
+          <p class="below">
+            声页只通过浏览器扩展与 OpenAI
+            的官方接口工作。首次登录使用本机回调地址，扩展在本次授权标签页内处理返回结果，无需安装额外程序。
+          </p>
+        </section>
+        <section id="shortcuts" hidden>
+          <h1>常用口令</h1>
+          <p class="lead">把常去的网站、搜索或一组操作改成顺口的名字。</p>
+          <div class="card">
+            <label class="setting"
+              ><div class="grow">
+                <h3>默认搜索</h3>
+                <p>明确说出站点时，比如“去 B 站搜”，优先使用指定站点。</p>
+              </div>
+              <select id="search"></select
+            ></label>
+            <label class="setting"
+              ><div class="grow">
+                <h3>用新标签页打开</h3>
+                <p>打开网站、书签和搜索结果时保留原页面。</p>
+              </div>
+              <input id="newTabs" class="switch" type="checkbox"
+            /></label>
+          </div>
+          <h2>自定义口令</h2>
+          <div class="card">
+            <div class="stack">
+              <p>
+                例如把“上课”设为“在 B 站搜高数入门”，或输入完整 HTTPS 网址。仅完整匹配时才会执行。
+              </p>
+              <div id="shortcutsRows" class="pairList"></div>
+              <form class="pair" id="shortcutForm">
+                <input
+                  class="field"
+                  id="phrase"
+                  aria-label="口令"
+                  placeholder="说什么"
+                  maxlength="48"
+                  required
+                />
+                <input
+                  class="field"
+                  id="command"
+                  aria-label="执行指令"
+                  placeholder="执行什么"
+                  maxlength="600"
+                  required
+                />
+                <button class="primary" type="submit" aria-label="添加口令">
+                  <span data-icon="Plus"></span>
+                </button>
+              </form>
+            </div>
+          </div>
+          <h2>听写纠错</h2>
+          <div class="card">
+            <div class="stack">
+              <p>公司名、专业词、别名听错时，可以把转写结果自动替换成正确写法。只影响语音。</p>
+              <div id="correctionsRows" class="pairList"></div>
+              <form class="pair" id="correctionForm">
+                <input
+                  class="field"
+                  id="heard"
+                  placeholder="听成了"
+                  aria-label="听成了"
+                  maxlength="48"
+                  required
+                />
+                <input
+                  class="field"
+                  id="replace"
+                  placeholder="应改成"
+                  aria-label="应改成"
+                  maxlength="80"
+                  required
+                />
+                <button class="primary" type="submit" aria-label="添加纠错">
+                  <span data-icon="Plus"></span>
+                </button>
+              </form>
+            </div>
+          </div>
+        </section>
+        <section id="usage" hidden>
+          <h1>用量与限额</h1>
+          <p class="lead">安静时不发起模型推理。语音听写和直接执行的本地口令不计入 GPT 请求。</p>
+          <div class="row sectionLabel">
+            <h2>这台设备</h2>
+            <div class="grow"></div>
+            <select id="period" aria-label="统计范围">
+              <option value="day">今天</option>
+              <option value="month">近 30 天</option>
+            </select>
+          </div>
+          <div class="totals" id="totals"></div>
+          <div class="card">
+            <div class="setting">
+              <div class="grow">
+                <h3>使用 ChatGPT 订阅</h3>
+                <p>实际剩余额度和扣量请以官方用量页为准。</p>
+              </div>
+              <a
+                class="secondary row"
+                href="https://chatgpt.com/settings/usage"
+                target="_blank"
+                rel="noreferrer"
+                >管理用量<span data-icon="ArrowUpRight" data-size="16"></span
+              ></a>
+            </div>
+            <div id="usageDetail" class="stack"></div>
+          </div>
+          <h2>给模型设上限</h2>
+          <div class="card">
+            <label class="setting"
+              ><div class="grow">
+                <h3>每条指令最多请求</h3>
+                <p>需要操作后再查看结果时，可能会多请求一次。</p>
+              </div>
+              <select id="steps">
+                <option value="1">1 次</option>
+                <option value="2">2 次</option>
+                <option value="3">3 次</option>
+                <option value="4">4 次</option>
+                <option value="5">5 次</option>
+              </select></label
+            >
+            <label class="setting"
+              ><div class="grow">
+                <h3>每次通话最多请求</h3>
+                <p>达到上限后仍可继续使用本地口令。</p>
+              </div>
+              <input
+                id="perCall"
+                class="field short"
+                type="number"
+                min="1"
+                max="200"
+                step="1"
+                aria-label="通话模型请求上限"
+            /></label>
+            <div class="setting">
+              <div class="grow">
+                <h3>本机用量记录</h3>
+                <p>清空本机统计不影响订阅账单和官方限额。</p>
+              </div>
+              <button class="secondary" id="resetCounters">清空统计</button>
+            </div>
+          </div>
+        </section>
+        <section id="guide" hidden>
+          <h1>试着这样说</h1>
+          <p class="lead">在普通网页上打开声页。说、打字、发单条语音，三种方式都可以。</p>
+          <div id="examples"></div>
+          <h2>快捷键</h2>
+          <div class="card" id="hotkeys"></div>
+          <p class="below">
+            快捷键被其他扩展占用时，可在浏览器的扩展管理页面重新分配。点击停止或使用停止快捷键可以中断当前步骤。已经完成的操作不会自动撤销。
+          </p>
+          <h2>常见问题</h2>
+          <div class="card">
+            <details>
+              <summary>为什么有些网页读不到？</summary>
+              <p>
+                浏览器内部页、扩展商店、登录和支付等受保护页面不支持。部分
+                PDF、嵌入式播放器、封闭组件或只接受真实鼠标的网站也可能受限。
+              </p>
+            </details>
+            <details>
+              <summary>为什么有时需要我确认？</summary>
+              <p>
+                涉及发送、发布、改写已有文本、下载、批量关页等操作，声页会显示具体目标并等待你点确认。验证码、密码和支付由你完成。
+              </p>
+            </details>
+            <details>
+              <summary>安静时也会花额度吗？</summary>
+              <p>
+                不会因等待你说话而发起模型推理。已经交给模型的请求仍可能计入用量。环境中的其他人声也可能触发，建议戴耳机或设置唤醒词。
+              </p>
+            </details>
+            <details>
+              <summary>订阅里找不到某个模型？</summary>
+              <p>
+                只显示 OpenAI 给当前账号和开源应用开放的模型。订阅可用范围和 ChatGPT
+                网页上的菜单可能不同。<a
+                  href="https://developers.openai.com/siwc/token-sharing-open-source"
+                  target="_blank"
+                  rel="noreferrer"
+                  >官方说明 ↗</a
+                >
+              </p>
+            </details>
+          </div>
+        </section>
+      </main>
+    </div>
+    <div id="toast" class="toast" role="status" hidden></div>
+    <dialog id="tester" aria-labelledby="testerTitle">
+      <div class="row">
+        <span data-icon="Mic" data-size="20"></span>
+        <h2 id="testerTitle" class="grow">试说一句</h2>
+        <button id="trialClose" class="iconBtn" aria-label="关闭试音">
+          <span data-icon="X"></span>
+        </button>
+      </div>
+      <p>试试说“在 B 站搜星空摄影”。这里仅测试听写，不执行指令，也不请求 GPT。</p>
+      <div id="trialMeter" aria-hidden="true"></div>
+      <output id="trialText" role="status"></output>
+      <div id="trialInfo"></div>
+      <div class="row">
+        <button id="trialRetry" class="secondary" hidden>再试一次</button>
+        <button id="trialDone" class="primary">结束试音</button>
+      </div>
+    </dialog>
+    <dialog id="decision">
+      <h2 id="decisionTitle"></h2>
+      <p id="decisionText"></p>
+      <form method="dialog" class="row">
+        <button value="no" class="secondary" autofocus>取消</button
+        ><button value="yes" class="alert" id="decisionYes">确认</button>
+      </form>
+    </dialog>
+  </body>
+</html>

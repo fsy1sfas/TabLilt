@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="referrer" content="no-referrer" />
+    <title>声页 · TabLilt</title>
+    <link rel="icon" href="mark.svg" />
+    <link rel="stylesheet" href="base.css" />
+    <link rel="stylesheet" href="panel.css" />
+    <script type="module" src="panel.js"></script>
+  </head>
+  <body>
+    <header>
+      <div class="bar row">
+        <div class="brand"><img src="mark.svg" alt="" />声页 <span>TabLilt</span></div>
+        <div class="grow"></div>
+        <button id="newChat" class="iconBtn" aria-label="清空并开始新对话" title="清空并开始新对话">
+          <span data-icon="SquarePen"></span>
+        </button>
+        <button id="sound" class="iconBtn" aria-label="语音回答" title="语音回答">
+          <span data-icon="Volume2"></span>
+        </button>
+        <button id="menu" class="iconBtn" aria-label="更多与设置" title="更多与设置">
+          <span data-icon="SlidersHorizontal"></span>
+        </button>
+      </div>
+      <div class="row location">
+        <button id="page" aria-label="当前页面和访问权限" title="当前页面和访问权限">
+          <span id="pageIcon" data-icon="Globe2" data-size="14"></span
+          ><span class="truncate" id="site">当前标签页</span
+          ><span data-icon="ChevronDown" data-size="13"></span>
+        </button>
+        <div class="grow"></div>
+        <button id="usage" aria-label="查看本次用量" title="查看本次用量">
+          <span data-icon="ChartNoAxesColumn" data-size="14"></span
+          ><span id="meter">本地 0 · GPT 0</span>
+        </button>
+      </div>
+    </header>
+    <main id="flow">
+      <div id="landing">
+        <div class="center">
+          <button id="halo" title="开始语音通话" aria-label="开始语音通话">
+            <canvas id="orb" width="176" height="176" aria-hidden="true"></canvas>
+          </button>
+          <h1 id="greet">想做点什么？</h1>
+          <p id="hint">说一句，或者和我通话</p>
+        </div>
+        <div class="starters">
+          <button data-phrase="在 B 站搜星空摄影" class="idea">
+            <span class="ideaMark" data-icon="Search"></span><span>在 B 站搜星空摄影</span
+            ><span class="arrow" data-icon="ArrowUpRight" data-size="15"></span>
+          </button>
+          <button data-phrase="打开我的收藏夹" class="idea">
+            <span class="ideaMark" data-icon="Bookmark"></span><span>查看最近的书签</span
+            ><span class="arrow" data-icon="ArrowUpRight" data-size="15"></span>
+          </button>
+          <button data-phrase="帮我总结这篇文章" class="idea">
+            <span class="ideaMark" data-icon="ScanText"></span><span>帮我总结这篇文章</span
+            ><span class="arrow" data-icon="ArrowUpRight" data-size="15"></span>
+          </button>
+          <button id="guide" class="allExamples">
+            更多说法<span data-icon="ChevronRight" data-size="13"></span>
+          </button>
+        </div>
+      </div>
+      <div
+        id="thread"
+        role="log"
+        aria-label="本次对话"
+        aria-live="polite"
+        aria-relevant="additions"
+      ></div>
+    </main>
+    <div id="bottom">
+      <button id="latest" class="iconBtn" title="回到最新消息" aria-label="回到最新消息" hidden>
+        <span data-icon="ArrowDown" data-size="17"></span>
+      </button>
+      <div class="row" id="activity" hidden>
+        <span id="activityIcon" class="spin" data-icon="LoaderCircle" data-size="15"></span>
+        <span id="activityText" class="grow truncate" role="status">正在处理</span>
+        <button id="stop" title="停止操作和播报">
+          <span data-icon="Square" data-size="11"></span>停止
+        </button>
+      </div>
+      <div id="pinned" class="row" hidden>
+        <span data-icon="Pin" data-size="14"></span
+        ><button class="grow truncate" id="pinnedLabel" title="管理对比页"></button>
+        <button id="dropPin" class="iconBtn" aria-label="移除对比页" title="移除对比页">
+          <span data-icon="X" data-size="14"></span>
+        </button>
+      </div>
+      <div id="decision" hidden>
+        <div class="row">
+          <span data-icon="ShieldAlert" data-size="17"></span>
+          <h2 id="decisionTitle">确认操作</h2>
+        </div>
+        <p id="decisionSite"></p>
+        <img
+          id="decisionImage"
+          role="button"
+          tabindex="0"
+          title="点开查看大图"
+          alt="查看即将分享的画面"
+          hidden
+        />
+        <div id="decisionDetail"></div>
+        <div class="row">
+          <button id="reject" class="secondary">取消</button
+          ><button id="approve" class="primary">确认</button>
+        </div>
+      </div>
+      <div id="voiceBox" hidden>
+        <div id="dictation" aria-live="polite"></div>
+        <div class="row voiceStatus">
+          <span class="dot"></span><span class="truncate" id="voiceState"></span
+          ><span id="duration" aria-label="通话时长">00:00</span>
+          <div class="grow" id="wave" aria-hidden="true"></div>
+        </div>
+        <div id="callButtons" class="row">
+          <button id="mute" class="roundKey" title="麦克风静音" aria-label="麦克风静音">
+            <span data-icon="Mic" data-size="20"></span>
+          </button>
+          <button id="end" class="hangup" aria-label="挂断通话">
+            <span data-icon="PhoneOff" data-size="19"></span>挂断
+          </button>
+          <button id="type" class="roundKey" title="通话中打字" aria-label="通话中打字">
+            <span data-icon="Keyboard" data-size="20"></span>
+          </button>
+        </div>
+        <div id="clipButtons" class="row" hidden>
+          <button id="cancelClip" class="secondary">
+            <span data-icon="X" data-size="15"></span>取消
+          </button>
+          <button id="sendClip" class="primary">
+            <span data-icon="Send" data-size="15"></span>发送语音
+          </button>
+        </div>
+      </div>
+      <div id="composerArea">
+        <div id="quick" class="row">
+          <button id="readPage" title="概括这页的要点">
+            <span data-icon="ScanText" data-size="14"></span>总结本页
+          </button>
+          <button id="look" title="看当前标签页的可见画面">
+            <span data-icon="ScanEye" data-size="14"></span>看画面
+          </button>
+          <button id="compare" title="记住当前页，换一页再对比">
+            <span data-icon="GitCompareArrows" data-size="14"></span
+            ><span id="compareText">记住这页</span>
+          </button>
+        </div>
+        <form id="composer" role="search">
+          <div id="sharing" hidden>
+            <span class="row"
+              ><span data-icon="Eye" data-size="14"></span
+              ><span id="shareLabel" class="truncate"></span>
+              <button
+                class="iconBtn"
+                id="noShare"
+                type="button"
+                title="移除附加范围"
+                aria-label="移除附加范围"
+              >
+                <span data-icon="X" data-size="14"></span></button
+            ></span>
+          </div>
+          <textarea
+            id="prompt"
+            rows="1"
+            maxlength="4200"
+            placeholder="输入问题或指令…"
+            aria-label="输入问题或指令"
+            autocomplete="off"
+            spellcheck="false"
+          ></textarea>
+          <div class="row composeRow">
+            <button
+              class="iconBtn"
+              id="extras"
+              type="button"
+              aria-label="附加页面或工具"
+              title="附加页面或工具"
+            >
+              <span data-icon="Plus" data-size="20"></span>
+            </button>
+            <div class="grow"></div>
+            <button
+              class="iconBtn"
+              id="clip"
+              type="button"
+              aria-label="发一条语音"
+              title="说一句，或按住说话"
+            >
+              <span data-icon="Mic" data-size="19"></span>
+            </button>
+            <button id="call" type="button" title="开始连续通话" aria-label="开始连续通话">
+              <span data-icon="AudioLines" data-size="17"></span>通话
+            </button>
+            <button id="send" type="submit" title="发送" aria-label="发送指令" hidden>
+              <span data-icon="ArrowUp" data-size="19"></span>
+            </button>
+          </div>
+        </form>
+      </div>
+      <div class="row accountRow">
+        <button id="models" aria-label="订阅与模型">
+          <span data-icon="Sparkles" data-size="14"></span
+          ><span class="truncate" id="modelLabel">连接 ChatGPT</span
+          ><span data-icon="ChevronDown" data-size="12"></span>
+        </button>
+        <button id="thinking" title="选择思考等级" aria-label="思考等级" hidden>
+          <span id="effortLabel"></span><span data-icon="ChevronDown" data-size="12"></span>
+        </button>
+        <div class="grow"></div>
+        <button id="status" aria-label="查看连接状态" title="查看连接状态">
+          <span class="dot off"></span><span class="truncate" id="statusText">本地口令</span>
+        </button>
+      </div>
+    </div>
+    <dialog id="sheet" aria-labelledby="sheetTitle">
+      <div class="row sheetTop">
+        <h2 class="grow" id="sheetTitle"></h2>
+        <button id="dismiss" class="iconBtn" aria-label="关闭">
+          <span data-icon="X" data-size="18"></span>
+        </button>
+      </div>
+      <div id="content"></div>
+    </dialog>
+    <dialog id="photoDialog" aria-label="网页截图预览">
+      <div class="row sheetTop">
+        <h2 class="grow">画面预览</h2>
+        <button id="scalePhoto" title="切换原尺寸" class="iconBtn" aria-label="切换原尺寸">
+          <span data-icon="ZoomIn"></span>
+        </button>
+        <button id="closePhoto" class="iconBtn" aria-label="关闭预览">
+          <span data-icon="X"></span>
+        </button>
+      </div>
+      <div class="photoSurface"><img id="photoView" alt="准备发送的已处理网页截图" /></div>
+    </dialog>
+    <div id="toast" class="toast" role="status" hidden></div>
+  </body>
+</html>

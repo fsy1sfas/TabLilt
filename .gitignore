@@ -1,0 +1,17 @@
+/.work/
+/handoff.md
+/node_modules/
+/out/
+/coverage/
+/dist/
+.env
+.env.*
+*.log
+*.pem
+*.pfx
+*.zip
+.DS_Store
+Thumbs.db
+*.local.*
+__pycache__/
+*.py[cod]

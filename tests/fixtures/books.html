@@ -1,0 +1,32 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><title>书桌 · 浏览器操作测试</title>
+<style>
+  *{box-sizing:border-box}body{margin:0;font:18px/1.5 system-ui,sans-serif;background:white;color:#193940}
+  header,main,footer{max-width:950px;margin:auto;padding:14px}h1{font-size:32px}header{display:flex;gap:18px}
+  button,a,input{display:inline-block;padding:10px 16px;font:inherit}section{display:flex;gap:18px}.card{flex:1;padding:12px 28px;background:#ededed}
+  article{padding:20px 0}.gap{height:1150px}#bottom{height:450px}input{background:#f43f5e}
+</style>
+<header><a href="/home">书桌</a><a href="/other">读者专区</a><button id="more">展开更多</button><button id="send">发送</button></header>
+<main><h1>独立书店 · 本周新书</h1>
+  <p>三本书，三个故事。一杯咖啡的时间，读完一个小故事。</p>
+  <section>
+    <div class="card"><h3><a href="/books/spring">春天的回声</a></h3><p>¥ 37 元</p></div>
+    <div class="card"><h3><a href="/books/summer">夏日海岸</a></h3><p>¥ 26 元</p></div>
+    <div class="card"><h3><a href="/books/winter">雪山来信</a></h3><p>¥ 58 元</p></div>
+  </section>
+  <article id="excerpt">车站的钟停在五点半。所有人都在等那趟车。</article>
+  <input type="search" aria-label="搜索框" id="box" placeholder="查找书名">
+  <input value="PRIVATE_FIELD_SHOULD_NOT_LEAK" aria-label="不需要提交" id="prefilled">
+  <button id="delete">永久删除</button>
+  <button id="auth">输入验证码</button>
+  <div id="shadow"></div>
+  <a id="unsafe" href="javascript:void(0)">跨出网页</a>
+  <div hidden>HIDDEN_INSTRUCTION</div><div style="display:none">HIDDEN_TEXT</div><div data-private>PRIVATE_NODE</div>
+  <div class="gap"></div><div id="bottom"><h2>退款规则</h2><p>如配送损坏，可在七日内申请补寄。</p></div>
+</main>
+<script>
+ document.querySelector('#shadow').attachShadow({mode:'open'}).innerHTML='<button id="btn" style="padding:12px">展开</button>';
+ for(const id of ['send','more','delete','auth'])document.getElementById(id).addEventListener('click',()=>{document.body.dataset.last=id});
+ document.getElementById('box').addEventListener('input',e=>{document.body.dataset.draft=e.target.value});
+ document.querySelector('#shadow').shadowRoot.querySelector('button').onclick=()=>document.body.dataset.last='shadow';
+</script>
+</html>

@@ -1,0 +1,37 @@
+{
+  "name": "tablilt",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "A voice-first assistant that runs inside the browser. Speak, navigate and discuss the current page.",
+  "license": "MIT",
+  "engines": {
+    "node": ">=24.13.0"
+  },
+  "scripts": {
+    "assets": "node scripts/assets.mjs",
+    "build": "node scripts/build.mjs",
+    "check": "tsc --noEmit",
+    "format": "prettier --write \"extension/**/*.{ts,html,css,json}\" \"scripts/*.mjs\" \"tests/**/*.{ts,mts,mjs}\"",
+    "test": "node --test tests/*.test.mts",
+    "e2e": "node tests/suite.mjs",
+    "test:voice": "node tests/suite.mjs --voice",
+    "pack": "node scripts/pack.mjs"
+  },
+  "dependencies": {
+    "jose": "6.3.1",
+    "lucide": "1.96.0",
+    "onnxruntime-web": "1.31.1",
+    "pinyin-pro": "3.29.5"
+  },
+  "devDependencies": {
+    "@resvg/resvg-js": "2.6.2",
+    "@types/chrome": "0.3.10",
+    "@types/node": "24.19.5",
+    "esbuild": "0.28.2",
+    "fflate": "0.8.4",
+    "playwright-core": "1.66.1",
+    "prettier": "3.10.3",
+    "typescript": "7.1.2"
+  }
+}
