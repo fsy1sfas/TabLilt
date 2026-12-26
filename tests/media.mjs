@@ -37,6 +37,7 @@ try {
     });
   };
   await context.route('https://demo.test/**', serve);
+  await context.route('http://demo.test/**', serve);
   await context.route('https://player.test/**', serve);
   const page = await context.newPage();
   await page.goto('https://demo.test/inline');
@@ -61,7 +62,7 @@ try {
   };
   for (const mode of ['inline', 'frames']) {
     await page.bringToFront();
-    await page.goto('https://demo.test/' + mode);
+    await page.goto((mode === 'inline' ? 'http' : 'https') + '://demo.test/' + mode);
     const player =
       mode === 'inline'
         ? page.mainFrame()

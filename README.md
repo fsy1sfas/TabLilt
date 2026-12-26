@@ -19,7 +19,7 @@
 
 ## 安装
 
-1. 从 [Releases](https://github.com/fsy1sfas/TabLilt/releases/latest) 下载 **TabLilt-1.0.0.zip**，完整解压到一个长期保留的位置。GitHub 自动生成的 Source code 压缩包需要自行构建。
+1. 从 [Releases](https://github.com/fsy1sfas/TabLilt/releases/latest) 下载 **TabLilt-1.0.1.zip**，完整解压到一个长期保留的位置。GitHub 自动生成的 Source code 压缩包需要自行构建。
 2. 在地址栏打开 `edge://extensions/` 或 `chrome://extensions/`，打开开发人员模式，点击“加载解压缩的扩展”或“加载已解压的扩展程序”。
 3. 选择解压后的 **TabLilt** 文件夹。里面应直接包含 `manifest.json`。压缩包里的 **从这里开始.html** 能帮你复制正确路径。
 4. 在首次设置页允许麦克风，点“试说一句”检查听写。按需授权网站、书签、历史记录和标签页，再把声页固定到浏览器工具栏。

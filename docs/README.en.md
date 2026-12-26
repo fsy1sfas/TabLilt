@@ -10,7 +10,7 @@ The extension operates in the browser. Dictation runs locally in WebAssembly. Re
 
 ## Install
 
-1. Download **TabLilt-1.0.0.zip** from [Releases](https://github.com/fsy1sfas/TabLilt/releases/latest) and extract it into a permanent folder. The automatically generated source archives require a build.
+1. Download **TabLilt-1.0.1.zip** from [Releases](https://github.com/fsy1sfas/TabLilt/releases/latest) and extract it into a permanent folder. The automatically generated source archives require a build.
 2. Open `edge://extensions/` or `chrome://extensions/`. Turn on Developer mode, choose **Load unpacked**, and select the extracted **TabLilt** folder containing `manifest.json`.
 3. On the setup page, grant microphone and site permissions as needed. Try the microphone check before starting a call. Pin the extension to the toolbar.
 

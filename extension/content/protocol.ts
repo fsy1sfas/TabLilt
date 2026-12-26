@@ -1,5 +1,12 @@
 import type { MediaAction } from '../intent/types.ts';
 
+// Content scripts inherit the document's secure-context status. randomUUID()
+// is unavailable on plain HTTP, but getRandomValues works in both contexts.
+export function actionId() {
+  const bytes = crypto.getRandomValues(new Uint8Array(16));
+  return Array.from(bytes, (b) => b.toString(16).padStart(2, '0')).join('');
+}
+
 export type Box = { x: number; y: number; width: number; height: number };
 export type TargetSummary = {
   id: number;

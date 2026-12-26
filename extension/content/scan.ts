@@ -1,3 +1,4 @@
+import { actionId } from './protocol.ts';
 import type { Scan, Snapshot, TargetSummary, Box } from './protocol.ts';
 import { contextLabel, isEditor, role, linkAddress, compact, risk, signature } from './boundary.ts';
 import { box, inView, shown, uncovered } from './visual.ts';
@@ -407,7 +408,7 @@ export function scan(scope: Scan, limit: number, count: number) {
     count > 0 && !sensitive && scope !== 'mask' && scope !== 'selection'
       ? gather(sections, scope, Math.min(count, 160))
       : new Map<number, Bound>();
-  const frame: Frame = { stamp: crypto.randomUUID(), url: location.href, at: Date.now(), controls };
+  const frame: Frame = { stamp: actionId(), url: location.href, at: Date.now(), controls };
   const page = document.scrollingElement;
   const viewport = {
     width: innerWidth,

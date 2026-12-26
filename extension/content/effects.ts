@@ -1,4 +1,4 @@
-import { bad, ok } from './protocol.ts';
+import { actionId, bad, ok } from './protocol.ts';
 import type { ActionResult, PageJob } from './protocol.ts';
 import type { Bound, Frame } from './scan.ts';
 import {
@@ -152,7 +152,7 @@ export class Effects {
 
   private record(perform: Undo['perform']) {
     clearTimeout(this.cleanupTimer);
-    this.undo = { id: crypto.randomUUID(), at: Date.now(), url: location.href, perform };
+    this.undo = { id: actionId(), at: Date.now(), url: location.href, perform };
     this.cleanupTimer = window.setTimeout(() => {
       this.undo = undefined;
     }, age);

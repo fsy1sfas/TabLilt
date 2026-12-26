@@ -9,7 +9,7 @@ const manifestPath = join(fixture.ext, 'manifest.json');
 const manifest = JSON.parse(await readFile(manifestPath, 'utf8'));
 // This fixture grants only the test origin. Verify optional production grants
 // independently with the onboarding tests.
-manifest.host_permissions.push('https://books.test/*');
+manifest.host_permissions.push('http://books.test/*');
 await writeFile(manifestPath, JSON.stringify(manifest));
 await writeFile(
   join(fixture.ext, 'panel.html'),
@@ -26,12 +26,12 @@ await build({
 const { context, start, base, errors } = await browser(fixture);
 try {
   const html = await readFile('tests/fixtures/books.html', 'utf8');
-  await context.route('https://books.test/**', (route) =>
+  await context.route('http://books.test/**', (route) =>
     route.fulfill({ contentType: 'text/html; charset=utf-8', body: html }),
   );
   await start.goto(base + '/panel.html');
   const page = await context.newPage();
-  await page.goto('https://books.test/');
+  await page.goto('http://books.test/');
   await page.bringToFront();
   const tabs = await start.evaluate(async () => {
     const api = await import('./control.js');
@@ -42,7 +42,7 @@ try {
     window.controller = new AbortController();
     return { title: tab.title, url: tab.url };
   });
-  assert.equal(tabs.url, 'https://books.test/');
+  assert.equal(tabs.url, 'http://books.test/');
   async function scan(scope = 'viewport', count = 64) {
     return start.evaluate(
       async ({ scope, count }) => {

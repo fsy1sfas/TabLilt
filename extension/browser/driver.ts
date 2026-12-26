@@ -202,7 +202,8 @@ export class Driver {
       this.markedAt = Date.now();
       const count = view.snapshot.items.length;
       if (!count) fail('missing', '当前视野没有可以标出的按钮或链接。');
-      return { text: '标出 ' + count + ' 个位置。说“点五号”就能操作。', spoken: '可以说编号了。' };
+      const example = count === 1 ? '一' : '二';
+      return { text: '标出 ' + count + ' 个位置。可以说“点' + example + '号”。', spoken: '可以说编号了。' };
     }
     if (cmd.action === 'scroll')
       return this.signalPage(
