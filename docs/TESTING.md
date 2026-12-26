@@ -60,9 +60,15 @@ The first test expects no transcript and no model request during two hours of si
 
 ## Test the exact distribution and warm starts
 
-After extracting the release archive, point the idle test at the folder containing its manifest. Keep the file list produced by the corresponding pack command in `out`. This test does not inject a synthetic provider or add browser permissions. The two re-entry runs compare reopening voice after the recognizer is released against retaining the recognizer with the panel open.
+After extracting the release archive, point both release tests at the folder containing its manifest. Neither adds optional permissions or replaces the model provider. Keep the file list from the corresponding pack command in `out` for the idle test.
+
+The first-call test uses the speech samples generated above. It checks bookmark and history prompts, sign-in guidance, single-site access, continued navigation, and hangup. Its Bilibili results page is an offline fixture. By default, the audio begins with 6.9 seconds of silence. Pass `--immediate` to leave only the leading audio retained by the speech fixture. Set `VOICE` to a generated voice and rate pair such as `1-3` to repeat with a different speaker or tempo.
+
+The two re-entry runs compare reopening voice after the recognizer is released against retaining the recognizer with the panel open.
 
 ```sh
+node tests/release-first-call.mjs /path/to/unpacked/TabLilt
+node tests/release-first-call.mjs /path/to/unpacked/TabLilt --immediate
 node tests/release-idle.mjs /path/to/unpacked/TabLilt 7200
 node tests/reentry.mjs 30
 node tests/reentry.mjs 10 --standby

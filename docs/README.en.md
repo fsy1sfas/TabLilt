@@ -1,12 +1,14 @@
 # TabLilt
 
-[Download the extension](https://github.com/fsy1sfas/TabLilt/releases/latest) · [中文](../README.md) · [Testing](TESTING.md) · [Security](../SECURITY.md)
+[Download ZIP · 174 MiB](https://github.com/fsy1sfas/TabLilt/releases/download/v1.0.1/TabLilt-1.0.1.zip) · [55-second demo](https://www.bilibili.com/video/BV1ef2VzAEZ2/) · [中文](../README.md) · [Testing](TESTING.md) · [Security](../SECURITY.md)
 
 TabLilt is a voice-first side panel for desktop Edge and Chrome. Speak continuously, record one utterance, or type. The interface and command grammar are designed for Mandarin. The bundled recognizer also handles English words, including many site names.
 
 The extension operates in the browser. Dictation runs locally in WebAssembly. Responses can be read aloud by an installed system voice. Common operations such as opening a bookmark, searching a site, switching tabs, scrolling and controlling playback can run without sending a model request. You can stop an operation with **Alt + Shift + X**.
 
 <p align="center"><img src="media/start.png" alt="TabLilt side panel" width="310"> <img src="media/actions.png" alt="Three spoken browser commands" width="310"></p>
+
+The demo feeds synthesized Mandarin through a virtual microphone. It shows a real Bilibili search and a custom video page opened from a test bookmark. The ten commands run locally. It does not show live subscription inference.
 
 ## Install
 
